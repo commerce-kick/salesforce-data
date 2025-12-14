@@ -1,10 +1,11 @@
+#!/usr/bin/env node
 //@ts-nocheck
 
 import chalk from "chalk";
 import { Command } from "commander";
-import { createCommand } from "../lib/commands/create";
-import { generateTypesCommand } from "../lib/commands/generate";
-import { initCommand } from "../lib/commands/init";
+import { createCommand } from "../lib/commands/create.js";
+import { generateTypesCommand } from "../lib/commands/generate.js";
+import { initCommand } from "../lib/commands/init.js";
 
 
 const program = new Command();
@@ -40,7 +41,7 @@ program
   });
 
 program
-  .command("generate-types")
+  .command("generate")
   .description("Generate TypeScript types from Data classes")
   .action(async () => {
     try {

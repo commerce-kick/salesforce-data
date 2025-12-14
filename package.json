@@ -1,19 +1,36 @@
 {
   "name": "@commerce-kick/salesforce-data",
+  "version": "1.0.9",
+  "description": "CLI tool to generate DTO classes for Salesforce Commerce Cloud",
   "type": "module",
-  "private": true,
   "bin": {
-    "data": "dist/bin/cli.js"
+    "salesforce-data": "dist/bin/cli.js"
   },
+  "files": [
+    "dist",
+    "templates"
+  ],
   "scripts": {
-    "build": "tsc && chmod +x dist/bin/cli.js",
+    "build": "tsc && chmod +x dist/bin/cli.js && cp -R src/templates dist",
     "dev": "tsx src/bin/cli.ts",
     "prepublishOnly": "npm run build",
     "clean": "rm -rf dist",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "keywords": [
+    "sfcc",
+    "salesforce-commerce-cloud",
+    "dto",
+    "cli",
+    "typescript",
+    "demandware"
+  ],
+  "author": "",
+  "license": "MIT",
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0"
   },
   "peerDependencies": {
     "typescript": "^5"
@@ -24,5 +41,7 @@
     "inquirer": "^13.1.0",
     "ora": "^9.0.0"
   },
-  "version": ""
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }

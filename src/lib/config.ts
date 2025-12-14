@@ -4,10 +4,9 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 
-const CONFIG_FILE = "salesforce-data.json";
+const CONFIG_FILE = "data.config.json";
 
 export const defaultConfig = {
-  dataPath: "./cartridge/scripts/data",
   basePath: "./cartridge/scripts",
   typesPath: "./types",
   generateTypes: true,
@@ -38,7 +37,6 @@ export function readConfig() {
 
 export function writeConfig(config: {
   basePath: string;
-  dataPath: string;
   typesPath: string;
 }) {
   const configPath = getConfigPath();
@@ -47,10 +45,9 @@ export function writeConfig(config: {
 
 export function ensureDirectories(config: {
   basePath: string;
-  dataPath: string;
   typesPath: string;
 }) {
-  const dirs = [config.basePath, config.dataPath, config.typesPath];
+  const dirs = [config.basePath, config.typesPath];
 
   dirs.forEach((dir) => {
     const fullPath = path.join(process.cwd(), dir);

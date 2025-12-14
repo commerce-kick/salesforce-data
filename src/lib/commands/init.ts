@@ -37,12 +37,6 @@ export async function initCommand() {
     },
     {
       type: 'input',
-      name: 'dataPath',
-      message: 'Path for Data classes:',
-      default: './cartridge/scripts/data'
-    },
-    {
-      type: 'input',
       name: 'typesPath',
       message: 'Path for TypeScript types:',
       default: './types'
@@ -76,13 +70,12 @@ export async function initCommand() {
     console.log(chalk.cyan('Files created:'));
     console.log(chalk.gray(`  - sfcc-data.config.json`));
     console.log(chalk.gray(`  - ${answers.basePath}/BaseData.js`));
-    console.log(chalk.gray(`  - ${answers.dataPath}/ (directory)`));
     console.log(chalk.gray(`  - ${answers.typesPath}/ (directory)`));
     
     console.log(chalk.cyan('\n📝 Next steps:'));
-    console.log(chalk.gray('  1. Run: npx salesforce-data create ProductTile'));
+    console.log(chalk.gray('  1. Run: npx @commerce-kick/salesforce-data create ProductTile'));
     console.log(chalk.gray('  2. Edit the generated Data class'));
-    console.log(chalk.gray('  3. Run: npx salesforce-data generate-types'));
+    console.log(chalk.gray('  3. Run: npx @commerce-kick/salesforce-data generate'));
     
   } catch (error) {
     spinner.fail('Failed to initialize');

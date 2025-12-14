@@ -3,20 +3,25 @@ import fs from "fs";
 import inquirer from "inquirer";
 import ora from "ora";
 import path from "path";
-import { configExists, readConfig } from "../config";
-import { generateDataTemplate, generateEmbeddedDataTemplate } from "../templates";
-
+import { configExists, readConfig } from "../config.js";
+import {
+  generateDataTemplate,
+  generateEmbeddedDataTemplate,
+} from "../templates.js";
 
 export async function createCommand(name: string, _: unknown) {
   if (!configExists()) {
-    console.log(chalk.red("❌ Not initialized. Run: npx salesforce-data init"));
+    console.log(chalk.red("❌ Not initialized. Run: npx @commerce-kick/salesforce-data init"));
     process.exit(1);
   }
 
   const config = readConfig();
+
+  const output = config.basePath + "/data";
+
   const className = name.endsWith("Data") ? name : `${name}Data`;
   const fileName = `${className}.js`;
-  const filePath = path.join(process.cwd(), config.dataPath, fileName);
+  const filePath = path.join(process.cwd(), output, fileName);
 
   if (fs.existsSync(filePath)) {
     const { overwrite } = await inquirer.prompt([
@@ -160,11 +165,11 @@ export async function createCommand(name: string, _: unknown) {
 
     console.log(chalk.green(`\n✅ ${className} created successfully!\n`));
     console.log(chalk.cyan("File location:"));
-    console.log(chalk.gray(`  ${config.dataPath}/${fileName}`));
+    console.log(chalk.gray(`  ${output}/${fileName}`));
 
     if (config.generateTypes) {
       console.log(chalk.cyan("\n💡 Next step:"));
-      console.log(chalk.gray("  Run: npx salesforce-data generate-types"));
+      console.log(chalk.gray("  Run: npx @commerce-kick/salesforce-data generate"));
     }
   } catch (error) {
     spinner.fail("Failed to create Data class");

@@ -2,7 +2,7 @@ import chalk from "chalk";
 import fs from "fs";
 import ora from "ora";
 import path from "path";
-import { configExists, readConfig } from "../config";
+import { configExists, readConfig } from "../config.js";
 
 const typeMap = {
   string: "string",
@@ -87,14 +87,14 @@ function generateInterface(schema: {
   imports: any;
 }) {
   const { className, properties, imports } = schema;
-  const interfaceName = `${className}Type`;
+  const interfaceName = `I${className}`;
 
   let code = "/**\n * Auto-generated TypeScript definitions\n";
   code += ` * Generated from ${className}.js\n */\n\n`;
 
   if (imports && imports.length > 0) {
     imports.forEach((importName: string) => {
-      code += `import type { ${importName}Type } from './${importName}';\n`;
+      code += `import type { I${importName} } from './${importName}';\n`;
     });
     code += "\n";
   }
@@ -107,9 +107,9 @@ function generateInterface(schema: {
     let propType;
 
     if (config.type === "data" && config.ofType) {
-      propType = `${config.ofType}Type | null`;
+      propType = `I${config.ofType} | null`;
     } else if (config.type === "collection" && config.ofType) {
-      propType = `${config.ofType}Type[]`;
+      propType = `I${config.ofType}[]`;
     } else {
       //@ts-ignore
       propType = typeMap[config.type] || "any";
@@ -120,13 +120,6 @@ function generateInterface(schema: {
 
   code += "}\n\n";
 
-  code += `export interface ${className}Constructor {\n`;
-  code += `    from(data: any): ${interfaceName} | null;\n`;
-  code += `    collect(items: any[] | any): ${interfaceName}[];\n`;
-  code += `    optional(data: any): ${interfaceName} | null;\n`;
-  code += "}\n\n";
-
-  code += `declare const ${className}: ${className}Constructor;\n`;
   code += `export default ${className};\n`;
 
   return code;
@@ -134,16 +127,17 @@ function generateInterface(schema: {
 
 export async function generateTypesCommand() {
   if (!configExists()) {
-    console.log(chalk.red("❌ Not initialized. Run: npx salesforce-data init"));
+    console.log(chalk.red("❌ Not initialized. Run: npx @commerce-kick/salesforce-data init"));
     process.exit(1);
   }
 
   const config = readConfig();
-  const dataPath = path.join(process.cwd(), config.dataPath);
+
+  const dataPath = path.join(process.cwd(), config.basePath + "/data");
   const typesPath = path.join(process.cwd(), config.typesPath);
 
   if (!fs.existsSync(dataPath)) {
-    console.log(chalk.red(`❌ Data path not found: ${config.dataPath}`));
+    console.log(chalk.red(`❌ Data path not found: ${dataPath}`));
     process.exit(1);
   }
 
